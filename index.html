@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Poly Image Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Low Poly Image Converter</h1>
+            <p class="subtitle">Transform your images into beautiful low-poly art</p>
+        </header>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div id="uploadArea" class="upload-area">
+                    <div class="upload-icon">📁</div>
+                    <p>Click to upload or drag and drop an image</p>
+                    <p class="upload-hint">Supports JPG, PNG, GIF</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="control-group">
+                    <label for="triangleCount">Number of Triangles:</label>
+                    <div class="slider-container">
+                        <input type="range" id="triangleSlider" min="50" max="5000" value="500" step="50">
+                        <input type="number" id="triangleInput" min="50" max="5000" value="500">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="pointCount">Detail Points:</label>
+                    <div class="slider-container">
+                        <input type="range" id="pointSlider" min="50" max="2000" value="500" step="50">
+                        <input type="number" id="pointInput" min="50" max="2000" value="500">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="btn btn-primary" disabled>Generate Low Poly</button>
+                    <button id="downloadBtn" class="btn btn-secondary" disabled>Download SVG</button>
+                </div>
+
+                <div class="processing-indicator" id="processingIndicator" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Processing image...</p>
+                </div>
+            </div>
+
+            <div class="canvas-section">
+                <div class="canvas-container">
+                    <h3>Original Image</h3>
+                    <canvas id="originalCanvas"></canvas>
+                </div>
+                <div class="canvas-container">
+                    <h3>Low Poly Result</h3>
+                    <canvas id="resultCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>All processing is done locally in your browser. No data is uploaded to any server.</p>
+            <p class="tech-info">Using Delaunay triangulation and edge collapse algorithms</p>
+        </footer>
+    </div>
+
+    <script src="delaunay.js"></script>
+    <script src="triangulation.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
